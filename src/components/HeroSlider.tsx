@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Sparkles, ShieldCheck, Clock3 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { heroSlides } from "@/data/products";
 import { Link } from "react-router-dom";
@@ -23,6 +23,12 @@ const HeroSlider = () => {
   }, [next, isAutoPlaying]);
 
   const slide = heroSlides[current];
+
+  const highlights = [
+    { icon: ShieldCheck, label: "Certified stones" },
+    { icon: Sparkles, label: "Bespoke finishing" },
+    { icon: Clock3, label: "Express delivery" },
+  ];
 
   return (
     <div
@@ -62,8 +68,13 @@ const HeroSlider = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
               transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-              className="max-w-2xl"
+              className="max-w-3xl"
             >
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 mb-5 backdrop-blur-md">
+                <span className={`h-1.5 w-1.5 rounded-full ${isAutoPlaying ? "bg-emerald-300" : "bg-amber-300"}`} />
+                <p className="text-[10px] uppercase tracking-[0.25em] text-white/80">{isAutoPlaying ? "Live collection preview" : "Slider paused"}</p>
+              </div>
+
               {/* Overline */}
               <motion.div
                 initial={{ opacity: 0, x: -16 }}
@@ -90,10 +101,24 @@ const HeroSlider = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.6 }}
-                className="text-white/60 text-base md:text-lg mb-10 font-light leading-relaxed max-w-md"
+                className="text-white/70 text-base md:text-lg mb-8 font-light leading-relaxed max-w-xl"
               >
                 {slide.description}
               </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.68 }}
+                className="mb-10 grid grid-cols-1 sm:grid-cols-3 gap-2 max-w-2xl"
+              >
+                {highlights.map((item) => (
+                  <div key={item.label} className="flex items-center gap-2 rounded-sm border border-white/15 bg-white/10 px-3 py-2 backdrop-blur-sm">
+                    <item.icon className="w-3.5 h-3.5 text-primary" />
+                    <span className="text-[11px] uppercase tracking-[0.16em] text-white/80">{item.label}</span>
+                  </div>
+                ))}
+              </motion.div>
 
               {/* CTAs */}
               <motion.div
@@ -147,7 +172,7 @@ const HeroSlider = () => {
       </div>
 
       {/* Slide counter */}
-      <div className="absolute bottom-8 right-6 text-white/30 text-[11px] tracking-[0.2em] font-light">
+      <div className="absolute bottom-8 right-6 text-white/50 text-[11px] tracking-[0.2em] font-light rounded-full border border-white/15 bg-black/20 px-3 py-1 backdrop-blur-sm">
         {String(current + 1).padStart(2, "0")} / {String(heroSlides.length).padStart(2, "0")}
       </div>
     </div>
