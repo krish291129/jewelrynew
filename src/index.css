@@ -1,0 +1,260 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 25% 98%;
+    --foreground: 24 12% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 24 12% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 24 12% 12%;
+
+    --primary: 34 65% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 38 20% 94%;
+    --secondary-foreground: 24 12% 25%;
+
+    --muted: 38 15% 91%;
+    --muted-foreground: 24 8% 50%;
+
+    --accent: 34 65% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 35 20% 87%;
+    --input: 38 15% 91%;
+    --ring: 34 65% 42%;
+
+    --radius: 0.5rem;
+
+    --gold: 34 65% 42%;
+    --gold-light: 38 70% 56%;
+    --gold-dark: 30 65% 30%;
+    --gold-muted: 35 25% 74%;
+    --gold-pale: 38 40% 92%;
+
+    --cream: 40 30% 96%;
+    --warm-white: 36 20% 98%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 24 12% 12%;
+    --sidebar-primary: 34 65% 42%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 38 20% 94%;
+    --sidebar-accent-foreground: 24 12% 25%;
+    --sidebar-border: 35 20% 87%;
+    --sidebar-ring: 34 65% 42%;
+
+    --shadow-gold: 0 4px 24px hsl(34 65% 42% / 0.1);
+    --shadow-card: 0 2px 16px hsl(24 12% 12% / 0.06);
+    --shadow-hover: 0 12px 40px hsl(24 12% 12% / 0.12);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(40 25% 96%);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(35 35% 78%);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(34 55% 55%);
+  }
+}
+
+@layer components {
+  /* Glass morphism card */
+  .glass-card {
+    @apply bg-card border border-border rounded-sm shadow-sm;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Gold gradient text */
+  .gold-text {
+    background: linear-gradient(135deg, hsl(34 65% 38%), hsl(38 70% 56%), hsl(30 60% 35%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Subtle gold border */
+  .gold-border {
+    @apply border border-primary/20 hover:border-primary/50 transition-colors duration-300;
+  }
+
+  /* Card hover lift */
+  .hover-lift {
+    @apply transition-all duration-400;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Legacy compatibility */
+  .hover-glow {
+    @apply hover-lift;
+  }
+
+  /* Luxury CTA button */
+  .luxury-button {
+    @apply inline-flex items-center justify-center bg-primary text-primary-foreground font-medium tracking-[0.15em] uppercase text-xs px-8 py-3.5 rounded-sm transition-all duration-300;
+  }
+  .luxury-button:hover {
+    background: hsl(34 55% 36%);
+    box-shadow: 0 6px 24px hsl(34 65% 42% / 0.28);
+    transform: translateY(-1px);
+  }
+
+  /* Ghost button */
+  .ghost-button {
+    @apply inline-flex items-center justify-center border border-primary/40 text-primary font-medium tracking-[0.15em] uppercase text-xs px-8 py-3.5 rounded-sm transition-all duration-300;
+  }
+  .ghost-button:hover {
+    @apply bg-primary/5 border-primary;
+  }
+
+  /* Nav links */
+  .nav-link {
+    @apply relative text-foreground/60 hover:text-primary transition-colors duration-300 text-xs tracking-[0.18em] uppercase font-medium;
+  }
+  .nav-link::after {
+    content: '';
+    @apply absolute -bottom-1 left-0 w-full h-px bg-primary scale-x-0 transition-transform duration-300 origin-right;
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply scale-x-100 origin-left;
+  }
+  .nav-link.active {
+    @apply text-primary;
+  }
+
+  /* Section headings */
+  .section-heading {
+    @apply text-4xl md:text-5xl lg:text-6xl font-light tracking-tight;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* Form inputs */
+  .input-field {
+    @apply w-full bg-background border border-border rounded-sm px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-primary/30 focus:border-primary/60 transition-all duration-200;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+  }
+
+  /* Thin decorative line */
+  .decorative-line {
+    @apply w-12 h-px bg-primary/50 mx-auto my-4;
+  }
+
+  /* Category pill */
+  .category-tag {
+    @apply text-[10px] font-medium tracking-[0.2em] uppercase text-primary/70;
+    font-family: 'Jost', sans-serif;
+  }
+
+  /* Badge */
+  .sale-badge {
+    @apply absolute top-3 left-3 bg-primary text-primary-foreground text-[10px] font-semibold px-2.5 py-1 tracking-widest uppercase rounded-sm;
+  }
+
+  /* Divider */
+  .gold-divider {
+    @apply flex items-center gap-4 my-6;
+  }
+  .gold-divider::before,
+  .gold-divider::after {
+    content: '';
+    @apply flex-1 h-px bg-border;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Cormorant Garamond', serif !important;
+  }
+  .font-sans {
+    font-family: 'Jost', sans-serif !important;
+  }
+
+  .tracking-luxury {
+    letter-spacing: 0.2em;
+  }
+
+  .animate-shimmer {
+    background-size: 200% 100%;
+    animation: shimmer 2.5s linear infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.7s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.5s ease-out forwards;
+  }
+
+  /* Stagger delays */
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-400 { animation-delay: 0.4s; }
+  .delay-500 { animation-delay: 0.5s; }
+
+  .bg-gold-pale {
+    background-color: hsl(var(--gold-pale));
+  }
+  .bg-cream {
+    background-color: hsl(var(--cream));
+  }
+  .text-gold-dark {
+    color: hsl(var(--gold-dark));
+  }
+}
